@@ -170,7 +170,7 @@ spec:
                 sleep 5
               done
               echo "Operator is ready."
-              oc patch console.operator cluster --type=strategic -p '{"spec":{"plugins":["pipelines-console-plugin"]}}'
+              oc patch console.operator cluster --type=json -p '[{"op": "add", "path": "/spec/plugins", "value": ["pipelines-console-plugin"]}]'
               until [[ $(oc get deployment pipelines-console-plugin -o jsonpath='{.status.readyReplicas}') -eq 1 ]]
               do
                 echo "Waiting for pipelines-console-plugin deployment..."
