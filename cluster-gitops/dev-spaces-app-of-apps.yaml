@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: cluster-app-of-apps
+  name: dev-spaces-app-of-apps
   namespace: openshift-gitops
   finalizers:
     - resources-finalizer.argocd.argoproj.io/foreground
@@ -27,4 +27,4 @@ spec:
   source:
     repoURL: https://github.com/cgruver/opinionated-dev-spaces.git
     targetRevision: main
-    path: cluster-gitops/cluster-app-of-apps
+    path: cluster-gitops/dev-spaces-app-of-apps

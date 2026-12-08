@@ -170,13 +170,24 @@ spec:
                 sleep 5
               done
               echo "Operator is ready."
-              oc patch console.operator cluster --type=json -p '[{"op": "add", "path": "/spec/plugins", "value": ["pipelines-console-plugin"]}]'
-              until [[ $(oc get deployment pipelines-console-plugin -o jsonpath='{.status.readyReplicas}') -eq 1 ]]
+              PLUGIN_INSTALLED="false"
+              for i in $(oc get console.operator cluster -o jsonpath='{.spec.plugins[*]}')
               do
-                echo "Waiting for pipelines-console-plugin deployment..."
-                sleep 5
+                if [[ ${i} == "pipelines-console-plugin" ]]
+                then
+                  PLUGIN_INSTALLED="true"
+                fi
               done
-              echo "Console Plugin is ready."
+              if [[ ${PLUGIN_INSTALLED} == "false" ]]
+              then
+                oc patch console.operator cluster --type=json -p='[{"op": "add", "path": "/spec/plugins/-", "value": "pipelines-console-plugin"}]'
+                until [[ $(oc get deployment pipelines-console-plugin -o jsonpath='{.status.readyReplicas}') -eq 1 ]]
+                do
+                  echo "Waiting for pipelines-console-plugin deployment..."
+                  sleep 5
+                done
+                echo "Console Plugin is ready."
+              fi
           resources:
             requests:
               cpu: 50m

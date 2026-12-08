@@ -12,6 +12,10 @@ spec:
       logLevel: INFO
     metrics:                
       enable: true
+    openVSXRegistry:
+      enable: true
+      server:
+        claimSize: 50Gi
     pluginRegistry:
       openVSXURL: https://open-vsx.org
     devfileRegistry:
