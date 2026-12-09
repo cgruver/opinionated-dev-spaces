@@ -1,5 +1,11 @@
 # Considerations for running OpenShift Dev Spaces at Scale
 
+__********__
+
+__Note:__ This project is currently being refactored to include practical GitOps examples.  The content below is still relevant, but somewhat out of date.
+
+__********__
+
 [![Contribute](https://workspaces.openshift.com/devspaces-contribute.svg)](https://devspaces.apps.clg-lab.clg.lab/#https://github.com/cgruver/opinionated-dev-spaces.git) __Open this project with OpenShift Dev Spaces__ - Note: Specific to my lab, but included as an example
 
 __RFEs to follow__
@@ -9,26 +15,6 @@ __RFEs to follow__
   * [https://issues.redhat.com/browse/CRW-9437](https://issues.redhat.com/browse/CRW-9437)
 * Distributing user load across clusters -
   * [https://issues.redhat.com/browse/CRW-8595](https://issues.redhat.com/browse/CRW-8595)
-
-## Managing Container Images
-
-Consider creating a declarative and GitOps driven system to manage container images for your enterprise.
-
-One of the major challenges of any organization is managing dependencies, versions, and CVEs in all of their runtimes - Dev/QA/Prod
-
-A GitOps driven approach to managing container images can greatly reduce the toil that comes with wrangling all of the things running in the enterprise.
-
-The open source project [CeKit](https://cekit.io) offers a declarative means to manage images.  
-
-If you create a tree based approach, where runtime and developer images share common components, then you ensure consistency between Dev/QA/Prod environments.
-
-```bash
-Base-Image # my.org.registry/images/common-base:latest - Built from - registry.access.redhat.com/ubi9 + org specific dependencies
-|
-|-|- Runtime Java 21 # Base + Java 21 Module
-  |
-  |- Developer Tooling # Base + Java 21 Module + Maven Module + Developer Common Module
-```
 
 ## Managing Workspaces
 
@@ -244,8 +230,28 @@ The main considerations -
 
 * Provision, or allocate an OpenShift cluster to take on developer workspace load
 
-  Ensure that global Dev Spaces configuration is implemented across multiple clusters
+  Ensure that consistent Dev Spaces configuration is implemented across multiple clusters
 
 When the primary developer cluster gets sick, or is inaccessible, all a developer has to do is log into an alternate cluster and recreate their workspaces from the SCM.
 
 Follow this issue for status on a potential backup/restore solution - [https://github.com/eclipse-che/che/issues/23570](https://github.com/eclipse-che/che/issues/23570)
+
+## Managing Container Images
+
+Consider creating a declarative and GitOps driven system to manage container images for your enterprise.
+
+One of the major challenges of any organization is managing dependencies, versions, and CVEs in all of their runtimes - Dev/QA/Prod
+
+A GitOps driven approach to managing container images can greatly reduce the toil that comes with wrangling all of the things running in the enterprise.
+
+The open source project [CeKit](https://cekit.io) offers a declarative means to manage images.  
+
+If you create a tree based approach, where runtime and developer images share common components, then you ensure consistency between Dev/QA/Prod environments.
+
+```bash
+Base-Image # my.org.registry/images/common-base:latest - Built from - registry.access.redhat.com/ubi9 + org specific dependencies
+|
+|-|- Runtime Java 21 # Base + Java 21 Module
+  |
+  |- Developer Tooling # Base + Java 21 Module + Maven Module + Developer Common Module
+```

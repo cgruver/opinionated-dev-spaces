@@ -1,4 +1,4 @@
-# Install GitOps
+# Prerequisite - Install GitOps
 
 ```bash
 cat << EOF | oc apply -f -
