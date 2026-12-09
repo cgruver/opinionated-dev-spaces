@@ -8,6 +8,29 @@ __********__
 
 [![Contribute](https://workspaces.openshift.com/devspaces-contribute.svg)](https://devspaces.apps.clg-lab.clg.lab/#https://github.com/cgruver/opinionated-dev-spaces.git) __Open this project with OpenShift Dev Spaces__ - Note: Specific to my lab, but included as an example
 
+## Temporary Working Notes -
+
+__********__
+
+GitOps Deploys the Following:
+
+| -- | -- |
+| OpenShift Pipelines | Used to build custom workspace images |
+| Workspace Images | Tekton Pipelines that leverage CEKit.io to build workspace images |
+| Pulp Operator | OpenSource pass through cache for app dependencies.  Maven and Node mirrors are configured |
+| OpenShift Dev Spaces | Dev Spaces Operator, CheCluster instance, Guardrails for quotas and workspace config | 
+
+TODO -
+
+* Granular RBAC for Dev Spaces access (prereq for redirector)
+* Dev Spaces Multicluster Redirector
+* Document Argo setup
+* Document what each Argo app does and why
+
+__********__
+
+## Old Content
+
 __RFEs to follow__
 
 * Backup/Restore of workspace across clusters - 
