@@ -13,8 +13,8 @@ __********__
 __********__
 
 GitOps Deploys the Following:
-
-| -- | -- |
+| Component | Description |
+| --- | --- |
 | OpenShift Pipelines | Used to build custom workspace images |
 | Workspace Images | Tekton Pipelines that leverage CEKit.io to build workspace images |
 | Pulp Operator | OpenSource pass through cache for app dependencies.  Maven and Node mirrors are configured |
