@@ -23,7 +23,7 @@ spec:
             resources:
               limits:
                 memory: 8Gi
-              requests:
+              request:
                 cpu: 100m
                 memory: 512Mi
     devfileRegistry:
