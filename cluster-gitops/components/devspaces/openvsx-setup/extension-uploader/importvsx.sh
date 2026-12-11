@@ -186,9 +186,9 @@ checkLocalVSX
 WORK_DIR=$(mktemp -d)
 VSCODE_VERSION=$(jq -r ".vscode" ${EXTENSION_FILE})
 ARCH=$(jq -r '.architecture' ${EXTENSION_FILE})
-local index=0
-local num_ext=$(jq -r '.extensions | length' ${EXTENSION_FILE})
-local count=0
+index=0
+num_ext=$(jq -r '.extensions | length' ${EXTENSION_FILE})
+count=0
 
 while [[ ${index} -lt ${num_ext} ]]
 do
