@@ -1,0 +1,49 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: openvsx-server
+  namespace: openshift-devspaces
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  to:
+    kind: Service
+    name: openvsx-server
+    weight: 100
+  port:
+    targetPort: "8080"
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: openvsx-extension-uploader
+  namespace: openshift-devspaces
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: openvsx-extension-uploader
+  namespace: openshift-devspaces
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  source:
+    type: Git
+    git:
+      uri: https://github.com/cgruver/opinionated-dev-spaces.git
+      ref: main
+    contextDir: cluster-gitops/components/openvsx-setup/extension-uploader
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Containerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: openvsx-extension-uploader:latest

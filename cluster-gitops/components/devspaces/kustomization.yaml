@@ -7,3 +7,7 @@ resources:
 - checluster/checluster.yaml
 - checluster/guardrails.yaml
 - checluster/job-pin-devspaces-images.yaml
+- openvsx-setup/openvsx-config.yaml
+- openvsx-setup/job-build-ovsx.yaml
+- openvsx-extension-synch/approved-extensions-cm.yaml
+- openvsx-extension-synch/job-synch-extensions.yaml

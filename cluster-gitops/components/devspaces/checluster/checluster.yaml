@@ -17,12 +17,10 @@ spec:
       server:
         pvc:
           claimSize: 50Gi
-    pluginRegistry:
-      openVSXURL: https://open-vsx.org
     devfileRegistry:
-      disableInternalRegistry: true   
-  containerRegistry: {}   
-  devEnvironments:       
+      disableInternalRegistry: true
+  containerRegistry: {}
+  devEnvironments:
     startTimeoutSeconds: 300
     secondsOfRunBeforeIdling: -1
     maxNumberOfWorkspacesPerUser: -1
