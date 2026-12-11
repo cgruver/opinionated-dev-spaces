@@ -74,7 +74,7 @@ spec:
             - name: EXTENSION_FILE
               value: /config/approved-extensions.json
             - name: OVSX_REGISTRY_URL
-              value: "http://openvsx-server.openshift-devspaces.svc:8080"
+              value: "http://openvsx-server.openshift-devspaces.svc:8080/openvsx"
             - name: PG_HOST
               value: "openvsx-database.openshift-devspaces.svc"
             - name: PG_PORT

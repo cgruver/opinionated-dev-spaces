@@ -7,7 +7,7 @@ function checkLocalVSX() {
   local count=0
 
   echo "Waiting for OpenVSX server..."
-  until curl -sf "${OVSX_REGISTRY_URL}/user" > /dev/null 2>&1
+  until ovsx search hello > /dev/null 2>&1
   do
     echo "  ...not ready, retrying in 5s"
     if [[ ${count} -ge 60 ]]
