@@ -38,7 +38,7 @@ spec:
     git:
       uri: https://github.com/cgruver/opinionated-dev-spaces.git
       ref: main
-    contextDir: cluster-gitops/components/openvsx-setup/extension-uploader
+    contextDir: cluster-gitops/components/devspaces/openvsx-setup/extension-uploader
   strategy:
     type: Docker
     dockerStrategy:
