@@ -2,8 +2,7 @@ FROM registry.access.redhat.com/ubi10:latest
 
 COPY --chown=0:0 importvsx.sh /
 
-RUN dnf module enable -y nodejs:22 && \
-    dnf install -y --nodocs nodejs npm jq && \
+RUN dnf install -y --nodocs nodejs npm jq && \
     dnf clean all && \
     npm install -g ovsx && \
     npm cache clean --force && \
