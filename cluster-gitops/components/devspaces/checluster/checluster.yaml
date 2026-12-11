@@ -17,14 +17,15 @@ spec:
       server:
         pvc:
           claimSize: 50Gi
-        containers:
-        - name: openvsx-server
-          resources:
-          limits:
-            memory: 8Gi
-          requests:
-            cpu: 100m
-            memory: 512Mi
+        deployment:
+          containers:
+          - name: openvsx-server
+            resources:
+            limits:
+              memory: 8Gi
+            requests:
+              cpu: 100m
+              memory: 512Mi
     devfileRegistry:
       disableInternalRegistry: true
   containerRegistry: {}
