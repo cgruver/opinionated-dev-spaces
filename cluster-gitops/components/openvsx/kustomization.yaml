@@ -1,0 +1,8 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ovsx-image/openvsx-config.yaml
+- ovsx-image/job-build-ovsx.yaml
+- extension-synch/approved-extensions-cm.yaml
+- extension-synch/job-synch-extensions.yaml

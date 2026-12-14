@@ -4,7 +4,7 @@ metadata:
   name: openshift-pipelines
   namespace: openshift-gitops
   labels:
-    app.kubernetes.io/part-of: cluster-app-of-apps
+    app.kubernetes.io/part-of: dev-spaces-app-of-apps
   annotations:
     argocd.argoproj.io/sync-wave: "0"
   finalizers:

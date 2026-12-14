@@ -8,3 +8,4 @@ resources:
   - base/patch-gitops.yaml
   - base/workspace-images.yaml
   - base/common-rbac.yaml
+  - base/openvsx.yaml
