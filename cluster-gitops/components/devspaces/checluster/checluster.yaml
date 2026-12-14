@@ -24,12 +24,12 @@ metadata:
   namespace: openshift-devspaces
   annotations:
     argocd.argoproj.io/sync-wave: "0"
-spec:                         
-  components:                  
-    cheServer:      
+spec:
+  components:
+    cheServer:
       debug: false
       logLevel: INFO
-    metrics:                
+    metrics:
       enable: true
     openVSXRegistry:
       enable: true
@@ -38,13 +38,13 @@ spec:
           claimSize: 50Gi
         deployment:
           containers:
-          - name: openvsx-server
-            resources:
-              limits:
-                memory: 8Gi
-              request:
-                cpu: 100m
-                memory: 512Mi
+            - name: openvsx-server
+              resources:
+                limits:
+                  memory: 8Gi
+                request:
+                  cpu: 100m
+                  memory: 512Mi
     devfileRegistry:
       disableInternalRegistry: true
   containerRegistry: {}
@@ -58,11 +58,11 @@ spec:
     disableContainerBuildCapabilities: false
     disableContainerRunCapabilities: false
     defaultComponents:
-    - name: dev-tools
-      container:
-        image: quay.io/cgruver0/che/dev-tools:latest
-        memoryLimit: 6Gi
-        mountSources: true
+      - name: dev-tools
+        container:
+          image: quay.io/cgruver0/che/dev-tools:latest
+          memoryLimit: 6Gi
+          mountSources: true
     defaultEditor: che-incubator/che-code/latest
     defaultNamespace:
       autoProvision: true

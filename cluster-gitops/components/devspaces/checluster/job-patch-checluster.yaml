@@ -49,6 +49,7 @@ metadata:
 subjects:
   - kind: ServiceAccount
     name: patch-che-cluster
+    namespace: openshift-devspaces
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role

@@ -72,6 +72,7 @@ metadata:
 subjects:
   - kind: ServiceAccount
     name: ovsx-builder
+    namespace: openshift-devspaces
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role

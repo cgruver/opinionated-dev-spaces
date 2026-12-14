@@ -39,6 +39,7 @@ metadata:
 subjects:
   - kind: ServiceAccount
     name: dev-spaces-image-pin
+    namespace: openshift-devspaces
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role

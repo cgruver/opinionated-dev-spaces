@@ -127,7 +127,7 @@ spec:
               echo "CSV ${CSV} succeeded."
               until [[ $(oc get deployment pulp-operator-controller-manager -o jsonpath='{.status.readyReplicas}') -eq 1 ]]
               do
-                echo "Waiting for pulp-operator-operator deployment..."
+                echo "Waiting for pulp-operator-controller-manager deployment..."
                 sleep 5
               done
               echo "Operator is ready."

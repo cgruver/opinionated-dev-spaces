@@ -14,9 +14,9 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "-2"
 spec:
-  channel: stable 
+  channel: stable
   installPlanApproval: Manual
-  name: devspaces 
-  source: redhat-operators 
-  sourceNamespace: openshift-marketplace 
+  name: devspaces
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace
   startingCSV: "devspacesoperator.v3.31.5"

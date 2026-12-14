@@ -71,6 +71,7 @@ metadata:
 subjects:
   - kind: ServiceAccount
     name: cekit-image-builder
+    namespace: workspace-images
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role

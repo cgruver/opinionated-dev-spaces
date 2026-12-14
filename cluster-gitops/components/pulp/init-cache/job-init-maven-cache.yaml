@@ -1,4 +1,3 @@
----
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -61,54 +60,53 @@ spec:
       restartPolicy: OnFailure
       serviceAccountName: pulp-init-maven-cache
       containers:
-      - name: pulp-init-maven-cache
-        image: image-registry.openshift-image-registry.svc:5000/pulp/pulp-cli-image:latest
-        env:
-        - name: PULP_ADMIN
-          valueFrom:
-            secretKeyRef:
-              name: pulp-admin-password 
-              key: password
-        command:
-          - /bin/bash
-          - -c
-          - |
-            mkdir -p /tmp/home
-            export HOME=/tmp/home
-            mkdir -p ${HOME}/.config/pulp
-            cat << EOF > ${HOME}/.config/pulp/cli.toml
-            [cli]
-            base_url = "http://pulp-api-svc.pulp.svc.cluster.local:24817"
-            api_root = "/pulp/"
-            domain = "default"
-            headers = []
-            verify_ssl = false
-            format = "json"
-            dry_run = false
-            timeout = 0
-            verbose = 1
-            EOF
-            if ! pulp --username admin --password ${PULP_ADMIN} maven remote show --name maven-central > /dev/null 2>&1
-            then
-              pulp --username admin --password ${PULP_ADMIN} maven remote create --name maven-central --url https://repo1.maven.org/maven2/
-            fi
-            if ! pulp --username admin --password ${PULP_ADMIN} maven repository show --name maven-central
-            then
-              pulp --username admin --password ${PULP_ADMIN} maven repository create --name maven-central --remote maven-central
-            fi
-            if ! pulp --username admin --password ${PULP_ADMIN} maven distribution show --name maven-central
-            then
-              pulp --username admin --password ${PULP_ADMIN} maven distribution create --name maven-central --remote maven-central --repository maven-central --base-path maven-central
-            fi
-        resources:
-          requests:
-            cpu: 50m
-            memory: 64Mi
-          limits:
-            cpu: 100m
-            memory: 128Mi
-        securityContext:
-          allowPrivilegeEscalation: false
-          capabilities:
-            drop: ["ALL"]
-
+        - name: pulp-init-maven-cache
+          image: image-registry.openshift-image-registry.svc:5000/pulp/pulp-cli-image:latest
+          env:
+            - name: PULP_ADMIN
+              valueFrom:
+                secretKeyRef:
+                  name: pulp-admin-password
+                  key: password
+          command:
+            - /bin/bash
+            - -c
+            - |
+              mkdir -p /tmp/home
+              export HOME=/tmp/home
+              mkdir -p ${HOME}/.config/pulp
+              cat << EOF > ${HOME}/.config/pulp/cli.toml
+              [cli]
+              base_url = "http://pulp-api-svc.pulp.svc.cluster.local:24817"
+              api_root = "/pulp/"
+              domain = "default"
+              headers = []
+              verify_ssl = false
+              format = "json"
+              dry_run = false
+              timeout = 0
+              verbose = 1
+              EOF
+              if ! pulp --username admin --password ${PULP_ADMIN} maven remote show --name maven-central > /dev/null 2>&1
+              then
+                pulp --username admin --password ${PULP_ADMIN} maven remote create --name maven-central --url https://repo1.maven.org/maven2/
+              fi
+              if ! pulp --username admin --password ${PULP_ADMIN} maven repository show --name maven-central
+              then
+                pulp --username admin --password ${PULP_ADMIN} maven repository create --name maven-central --remote maven-central
+              fi
+              if ! pulp --username admin --password ${PULP_ADMIN} maven distribution show --name maven-central
+              then
+                pulp --username admin --password ${PULP_ADMIN} maven distribution create --name maven-central --remote maven-central --repository maven-central --base-path maven-central
+              fi
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
