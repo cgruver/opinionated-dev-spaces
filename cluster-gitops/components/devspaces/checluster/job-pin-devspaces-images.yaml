@@ -78,7 +78,7 @@ spec:
       restartPolicy: OnFailure
       serviceAccountName: dev-spaces-image-pin
       containers:
-        - name: update-global-pull-secret
+        - name: dev-spaces-image-pin
           image: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
           command:
             - /bin/bash
