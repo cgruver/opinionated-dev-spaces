@@ -40,25 +40,33 @@ metadata:
     argocd.argoproj.io/sync-wave: "0"
 rules:
   - apiGroups:
-      - "operators.coreos.com"
+      - operators.coreos.com
     resources:
-      - "installplans"
+      - installplans
     verbs:
-      - "get"
-      - "list"
-      - "watch"
-      - "update"
-      - "patch"
+      - get
+      - list
+      - watch
+      - update
+      - patch
   - apiGroups:
-      - "operators.coreos.com"
+      - operators.coreos.com
     resources:
-      - "subscriptions"
+      - subscriptions
     verbs:
-      - "get"
-      - "list"
-      - "watch"
+      - get
+      - list
+      - watch
   - apiGroups:
-      - "apps"
+      - operators.coreos.com
+    resources:
+      - clusterserviceversions
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - apps
     resources:
       - deployments
     verbs:
@@ -66,15 +74,15 @@ rules:
       - list
       - watch
   - apiGroups:
-      - "operator.openshift.io"
+      - operator.openshift.io
     resources:
-      - "consoles"
+      - consoles
     verbs:
-      - "get"
-      - "list"
-      - "watch"
-      - "update"
-      - "patch"
+      - get
+      - list
+      - watch
+      - update
+      - patch
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
