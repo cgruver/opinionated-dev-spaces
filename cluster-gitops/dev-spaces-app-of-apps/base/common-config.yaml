@@ -80,6 +80,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
   name: operator-installer
+  namespace: operator-installer
   annotations:
     argocd.argoproj.io/sync-wave: "0"
 subjects:
