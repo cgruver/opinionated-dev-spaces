@@ -33,7 +33,7 @@ spec:
               if [[ ${PLUGIN_INSTALLED} == "false" ]]
               then
                 oc patch console.operator cluster --type=json -p='[{"op": "add", "path": "/spec/plugins/-", "value": "pipelines-console-plugin"}]'
-                until [[ $(oc get deployment pipelines-console-plugin -o jsonpath='{.status.readyReplicas}') -eq 1 ]]
+                until [[ $(oc get deployment pipelines-console-plugin -n ${NAMESPACE} -o jsonpath='{.status.readyReplicas}') -eq 1 ]]
                 do
                   echo "Waiting for pipelines-console-plugin deployment..."
                   sleep 5
