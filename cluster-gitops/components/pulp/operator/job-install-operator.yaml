@@ -1,0 +1,48 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pulp-install-operator
+  namespace: operator-installer
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  backoffLimit: 5
+  activeDeadlineSeconds: 180
+  template:
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: operator-installer
+      containers:
+        - name: operator-installer
+          image: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
+          command:
+            - /bin/bash
+            - -c
+            - |
+              /scripts/install-operator.sh
+          env:
+            - name: SUBSCRIPTION_NAME
+              value: pulp-operator
+            - name: NAMESPACE
+              value: pulp
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: install-operator
+              mountPath: /scripts
+      volumes:
+        - name: install-operator
+          configMap:
+            name: install-operator
+            defaultMode: 0755

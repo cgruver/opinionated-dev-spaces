@@ -20,14 +20,6 @@ metadata:
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
 rules:
   - apiGroups:
-      - "operators.coreos.com"
-    resources:
-      - "subscriptions"
-    verbs:
-      - "get"
-      - "list"
-      - "watch"
-  - apiGroups:
       - "apps"
     resources:
       - deployments
@@ -65,10 +57,10 @@ metadata:
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
 spec:
   backoffLimit: 5
-  activeDeadlineSeconds: 600
+  activeDeadlineSeconds: 180
   template:
     spec:
-      restartPolicy: Never
+      restartPolicy: OnFailure
       serviceAccountName: pipelines-wait-for-operator
       containers:
         - name: wait
@@ -77,29 +69,25 @@ spec:
             - /bin/bash
             - -c
             - |
-              until [[ ! -z "${STARTING_CSV}" ]]
+              # Hack - Wait for all of the OpenShift Pipelines Deployments
+              limit=10
+              count=0
+              until [[ ${count} -eq ${limit} ]]
               do
-                STARTING_CSV=$(oc get subscription openshift-pipelines-operator -o jsonpath='{.spec.startingCSV}')
-                if [[ -z "${STARTING_CSV}" ]]
-                then
-                  echo "Waiting for subscription..."
-                  sleep 5
-                fi
+                oc wait --for=condition=Available --timeout=180s --all deployments
+                sleep 10
+                count=$(( ${count} + 1 ))
               done
-              echo "Waiting for CSV to succeed..."
-              until [[ $(oc get subscription openshift-pipelines-operator -o jsonpath='{.status.installedCSV}') == ${STARTING_CSV} ]]
-              do
-                echo "  ...CSV not ready yet"
-                sleep 5
-              done
-              echo "CSV ${CSV} succeeded."
-              until [[ $(oc get deployment openshift-pipelines-operator -o jsonpath='{.status.readyReplicas}') -eq 1 ]]
-              do
-                echo "Waiting for openshift-pipelines-operator deployment..."
-                sleep 5
-              done
-              echo "Operator is ready."
-
-
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
 
 

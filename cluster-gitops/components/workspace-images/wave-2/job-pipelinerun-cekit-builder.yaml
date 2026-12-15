@@ -5,10 +5,11 @@ metadata:
   namespace: workspace-images
   annotations:
     argocd.argoproj.io/sync-wave: "2"
-    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook: Sync
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
 spec:
   backoffLimit: 10
+  activeDeadlineSeconds: 900
   template:
     spec:
       restartPolicy: OnFailure

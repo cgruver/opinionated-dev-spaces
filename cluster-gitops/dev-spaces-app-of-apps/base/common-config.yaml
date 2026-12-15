@@ -1,0 +1,155 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: operator-installer
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: operator-installer
+  namespace: openshift-pipelines
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: pinned-image-sets
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+rules:
+  - apiGroups:
+      - machineconfiguration.openshift.io
+    resources:
+      - pinnedimagesets
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+      - delete
+      - deletecollection
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: operator-installer
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+rules:
+  - apiGroups:
+      - "operators.coreos.com"
+    resources:
+      - "installplans"
+    verbs:
+      - "get"
+      - "list"
+      - "watch"
+      - "update"
+      - "patch"
+  - apiGroups:
+      - "operators.coreos.com"
+    resources:
+      - "subscriptions"
+    verbs:
+      - "get"
+      - "list"
+      - "watch"
+  - apiGroups:
+      - "apps"
+    resources:
+      - deployments
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - "operator.openshift.io"
+    resources:
+      - "consoles"
+    verbs:
+      - "get"
+      - "list"
+      - "watch"
+      - "update"
+      - "patch"
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: operator-installer
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+subjects:
+  - kind: ServiceAccount
+    name: operator-installer
+    namespace: operator-installer
+roleRef:
+  kind: ClusterRole
+  name: operator-installer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: install-operator
+  namespace: operator-installer
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+data:
+  install-operator.sh: |
+    #!/usr/bin/env bash
+
+    until [[ ! -z "${starting_csv}" ]]
+    do
+      starting_csv=$(oc get subscription ${SUBSCRIPTION_NAME} -n ${NAMESPACE} -o jsonpath='{.spec.startingCSV}')
+      if [[ -z "${starting_csv}" ]]
+      then
+        echo "Waiting for subscription..."
+        sleep 5
+      fi
+    done
+    echo "Waiting for InstallPlan approval..."
+    approved="false"
+    until [[ ${approved} == "true" ]]
+    do
+      oc get installplan -n ${NAMESPACE}
+      for install_plan in $(oc get installplan -n ${NAMESPACE} -o name)
+      do
+        for csv in $(oc get ${install_plan} -n ${NAMESPACE} -o jsonpath='{.spec.clusterServiceVersionNames[*]}')
+        do
+          if [[ ${csv} == ${starting_csv} ]]
+          then
+            oc patch ${install_plan} -n ${NAMESPACE} --type merge --patch '{"spec":{"approved":true }}'
+            echo "Operator InstallPlan Approved"
+            approved="true"
+          fi
+        done
+      done
+      if [[ ${approved} == "false" ]]
+      then
+        sleep 5
+      fi
+    done
+    until [[ $(oc get subscription ${SUBSCRIPTION_NAME} -n ${NAMESPACE} -o jsonpath='{.status.installedCSV}') == ${starting_csv} ]]
+    do
+      echo "  ...CSV not ready yet"
+      sleep 5
+    done
+    echo "CSV ${starting_csv} succeeded."
+    for csv in $(oc get ${install_plan} -n ${NAMESPACE} -o jsonpath='{.spec.clusterServiceVersionNames[*]}')
+    do
+      for deployment in $(oc get csv ${csv} -n ${NAMESPACE} -o jsonpath='{.spec.install.spec.deployments[*].name}')
+      do
+        desired_replicas=$(oc get deployment ${deployment} -n ${NAMESPACE} -o jsonpath='{.spec.replicas}')
+        until [[ $(oc get deployment ${deployment} -n ${NAMESPACE} -o jsonpath='{.status.readyReplicas}') -eq ${desired_replicas} ]]
+        do
+          echo "Waiting for deployment: ${deployment}..."
+          sleep 5
+        done
+        echo "Deployment: ${deployment} is ready"
+      done
+    done
+    echo "Operator is Running"

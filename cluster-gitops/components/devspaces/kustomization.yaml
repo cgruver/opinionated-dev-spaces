@@ -2,10 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- operator/dev-spaces-operator.yaml
-- operator/job-wait-for-operator.yaml
-- checluster/checluster.yaml
-- checluster/guardrails.yaml
-- checluster/job-pin-devspaces-images.yaml
-
-
+  - operator/dev-spaces-operator.yaml
+  - operator/job-install-operator.yaml
+  - checluster/checluster.yaml
+  - checluster/guardrails.yaml
+  - checluster/job-pin-devspaces-images.yaml

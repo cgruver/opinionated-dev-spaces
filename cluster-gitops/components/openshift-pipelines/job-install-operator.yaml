@@ -1,0 +1,66 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pipelines-operator-installer
+  namespace: operator-installer
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 5
+  template:
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: operator-installer
+      containers:
+        - name: install-operator
+          image: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
+          command:
+            - /bin/bash
+            - -c
+            - |
+              /scripts/install-operator.sh
+              PLUGIN_INSTALLED="false"
+              for i in $(oc get console.operator cluster -o jsonpath='{.spec.plugins[*]}')
+              do
+                if [[ ${i} == "pipelines-console-plugin" ]]
+                then
+                  PLUGIN_INSTALLED="true"
+                fi
+              done
+              if [[ ${PLUGIN_INSTALLED} == "false" ]]
+              then
+                oc patch console.operator cluster --type=json -p='[{"op": "add", "path": "/spec/plugins/-", "value": "pipelines-console-plugin"}]'
+                until [[ $(oc get deployment pipelines-console-plugin -o jsonpath='{.status.readyReplicas}') -eq 1 ]]
+                do
+                  echo "Waiting for pipelines-console-plugin deployment..."
+                  sleep 5
+                done
+                echo "Console Plugin is ready."
+              fi
+          env:
+            - name: SUBSCRIPTION_NAME
+              value: openshift-pipelines-operator
+            - name: NAMESPACE
+              value: openshift-pipelines
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: install-operator
+              mountPath: /scripts
+      volumes:
+        - name: install-operator
+          configMap:
+            name: install-operator
+            defaultMode: 0755
