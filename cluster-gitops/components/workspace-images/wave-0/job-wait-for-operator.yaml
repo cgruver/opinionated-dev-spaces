@@ -72,10 +72,11 @@ spec:
               # Hack - Wait for all of the OpenShift Pipelines Deployments
               limit=10
               count=0
-              until [[ ${count} -eq ${limit} ]]
+              until [[ count -ge ${limit} ]]
               do
+                echo "waiting for all OpenShift Pipelines deployments..."
                 oc wait --for=condition=Available --timeout=180s --all deployments
-                sleep 10
+                sleep 5
                 count=$(( ${count} + 1 ))
               done
           resources:
