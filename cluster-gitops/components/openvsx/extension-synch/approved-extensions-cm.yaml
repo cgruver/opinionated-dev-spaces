@@ -3,9 +3,6 @@ kind: ConfigMap
 metadata:
   name: approved-extensions
   namespace: openshift-devspaces
-  labels:
-    app.kubernetes.io/part-of: che.eclipse.org
-    app.kubernetes.io/component: workspaces-config
   annotations:
     argocd.argoproj.io/sync-wave: "1"
 data:
@@ -15,94 +12,120 @@ data:
       "architecture": "linux-x64",
       "extensions": [
         {
-          "id": "vscode.yaml"
+          "id": "ms-kubernetes-tools.vscode-kubernetes-tools",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/ms-kubernetes-tools-vscode-kubernetes-tools.vsix"
         },
         {
-          "id": "ms-kubernetes-tools.vscode-kubernetes-tools"
+          "id": "redhat.vscode-yaml",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/redhat-vscode-yaml.vsix"
         },
         {
-          "id": "redhat.vscode-yaml"
+          "id": "redhat.vscode-xml",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/redhat-vscode-xml.vsix"
         },
         {
-          "id": "redhat.vscode-xml"
+          "id": "redhat.java",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/redhat-java.vsix"
         },
         {
-          "id": "redhat.java"
+          "id": "redhat.vscode-quarkus",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/redhat-vscode-quarkus.vsix"
         },
         {
-          "id": "redhat.vscode-quarkus"
+          "id": "redhat.vscode-tekton-pipelines",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/redhat-vscode-tekton-pipelines.vsix"
         },
         {
-          "id": "redhat.vscode-tekton-pipelines"
+          "id": "vscjava.vscode-maven",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/vscjava-vscode-maven.vsix"
         },
         {
-          "id": "vscjava.vscode-maven"
+          "id": "mhutchie.git-graph",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/mhutchie-git-graph.vsix"
         },
         {
-          "id": "mhutchie.git-graph"
+          "id": "eamodio.gitlens",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/eamodio-gitlens.vsix"
         },
         {
-          "id": "eamodio.gitlens"
+          "id": "streetsidesoftware.code-spell-checker",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/streetsidesoftware-code-spell-checker.vsix"
         },
         {
-          "id": "streetsidesoftware.code-spell-checker"
+          "id": "DavidAnson.vscode-markdownlint",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/DavidAnson-vscode-markdownlint.vsix"
         },
         {
-          "id": "DavidAnson.vscode-markdownlint"
+          "id": "johnpapa.winteriscoming",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/johnpapa-winteriscoming.vsix"
         },
         {
-          "id": "johnpapa.winteriscoming"
+          "id": "cnshenj.vscode-task-manager",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/cnshenj-vscode-task-manager.vsix"
         },
         {
-          "id": "cnshenj.vscode-task-manager"
+          "id": "angular.ng-template",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/angular-ng-template.vsix"
         },
         {
-          "id": "angular.ng-template"
+          "id": "johnpapa.angular2",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/johnpapa-angular2.vsix"
         },
         {
-          "id": "johnpapa.angular2"
+          "id": "dbaeumer.vscode-eslint",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/dbaeumer-vscode-eslint.vsix"
         },
         {
-          "id": "dbaeumer.vscode-eslint"
+          "id": "ZooCodeOrganization.zoo-code",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/ZooCodeOrganization-zoo-code.vsix"
         },
         {
-          "id": "ZooCodeOrganization.zoo-code"
+          "id": "redhat.ansible",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/redhat-ansible.vsix"
         },
         {
-          "id": "redhat.ansible"
+          "id": "ms-python.python",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/ms-python-python.vsix"
         },
         {
-          "id": "ms-python.python"
+          "id": "ms-toolsai.jupyter",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/ms-toolsai-jupyter.vsix"
         },
         {
-          "id": "ms-toolsai.jupyter"
+          "id": "ms-toolsai.jupyter-keymap",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/ms-toolsai-jupyter-keymap.vsix"
         },
         {
-          "id": "ms-toolsai.jupyter-keymap"
+          "id": "ms-toolsai.vscode-jupyter-cell-tags",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/ms-toolsai-vscode-jupyter-cell-tags.vsix"
         },
         {
-          "id": "ms-toolsai.vscode-jupyter-cell-tags"
+          "id": "ms-toolsai.vscode-jupyter-slideshow",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/ms-toolsai-vscode-jupyter-slideshow.vsix"
         },
         {
-          "id": "ms-toolsai.vscode-jupyter-slideshow"
+          "id": "ms-toolsai.jupyter-renderers",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/ms-toolsai-jupyter-renderers.vsix"
         },
         {
-          "id": "ms-toolsai.jupyter-renderers"
+          "id": "ms-python.debugpy",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/ms-python-debugpy.vsix"
         },
         {
-          "id": "ms-python.debugpy"
+          "id": "kilocode.kilo-code",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/kilocode-kilo-code.vsix"
         },
         {
-          "id": "kilocode.kilo-code"
+          "id": "openai.chatgpt",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/openai-chatgpt.vsix"
         },
         {
-          "id": "openai.chatgpt"
+          "id": "ms-dotnettools.vscode-dotnet-runtime",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/ms-dotnettools-vscode-dotnet-runtime.vsix"
         },
         {
-          "id": "ms-dotnettools.vscode-dotnet-runtime"
-        },
-        {
-          "id": "muhammad-sammy.csharp"
+          "id": "muhammad-sammy.csharp",
+          "url": "http://nginx-extension-cache.openshift-devspaces.svc.cluster.local/muhammad-sammy-csharp.vsix"
         }
       ]
     }

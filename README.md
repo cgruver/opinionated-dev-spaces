@@ -1,5 +1,17 @@
 # Considerations for running OpenShift Dev Spaces at Scale
 
+This project delivers an opinionated developer experience on Red Hat OpenShift that is centered around the OpenShift Dev Spaces Cloud IDE.
+
+Dev Spaces Cloud IDE - Provides container based IDE As Code experience for developers.  In-Browser VS Code is the default editor, providing a rich IDE experience with no local workstation dependencies.  VS Code based and Jet Brains editors are supported on the desktop with remote workspace integration.
+
+This opinonated setup is designed to give developers increased autonomy over their development experience with enterprise governed guardrails to provide a secure and performant platform.
+
+Guardrails for governance and security -
+* Self hosted VS Code Extension Catalog
+* Limitations on resource consumption
+* Curated container images for development languages, frameworks, dependencies, and tools
+* Curated AI agent and harness configurations
+
 __********__
 
 __Note:__ This project is currently being refactored to include practical GitOps examples.  The content below is still relevant, but somewhat out of date.
@@ -12,6 +24,22 @@ __********__
 
 __********__
 
+__Simulated Enterprise Practices__
+
+* Infrastructure As Code
+
+   ArgoCD is used to ensure consistent state of the platform
+
+* Curated IDE extensions
+
+   A best practice is to self-host IDE extensions that have been scanned with your enterprise security tooling and served to developers from a self hosted instance of an OpenVSX server.
+
+   We are simulating that experience by importing extensions from OpenVSX into an Nginx server which mimcs an artifact registry that would provide security scanning.  We are then importing the extensions from the artifact registry (Nginx) into the OpenVSX instance managed by OpenShift Dev Spaces.
+
+   A setup like this gives your developers a familiar experience in VS Code for selecting and installing exgtensions.  But, the extensions available are goverened by the enterprise.
+
+
+
 GitOps Deploys the Following:
 | Component | Description |
 | --- | --- |
@@ -19,6 +47,7 @@ GitOps Deploys the Following:
 | Workspace Images | Tekton Pipelines that leverage CEKit.io to build workspace images |
 | Pulp Operator | OpenSource pass through cache for app dependencies.  Maven and Node mirrors are configured |
 | OpenShift Dev Spaces | Dev Spaces Operator, CheCluster instance, Guardrails for quotas and workspace config | 
+| OpenVSX | Configuration to manage the VS Code extensions available to developers |
 
 TODO -
 

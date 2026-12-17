@@ -12,6 +12,25 @@ spec:
     requests:
       storage: 20Gi
 ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-extension-cache
+  namespace: openshift-devspaces
+spec:
+  ports:
+    - name: postgresql
+      protocol: TCP
+      port: 8080
+      targetPort: 8080
+      nodePort: 0
+  selector:
+    name: open-vsx-pg
+  type: ClusterIP
+  sessionAffinity: None
+status:
+  loadBalancer: {}
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -37,7 +56,11 @@ spec:
             - -c
             - |
               set -euo pipefail
-              /importvsx.sh
+              if [[ ! -f /opt/app-root/src/synch ]]
+              then
+                /importvsx.sh
+                touch /opt/app-root/src/synch
+              fi
           env:
             - name: CACHE_DIR
               value: /opt/app-root/src
