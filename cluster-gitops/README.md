@@ -26,7 +26,7 @@ spec:
   name: openshift-gitops-operator 
   source: redhat-operators 
   sourceNamespace: openshift-marketplace 
-  startingCSV: openshift-gitops-operator.v1.22.5
+  startingCSV: openshift-gitops-operator.v1.22.7
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding

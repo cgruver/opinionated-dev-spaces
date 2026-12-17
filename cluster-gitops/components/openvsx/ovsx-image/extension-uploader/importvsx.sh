@@ -43,8 +43,13 @@ function downloadExtension() {
 
   echo "Downloading: ${url}"
   curl -sL "${url}" -o "${WORK_DIR}/${fileName}"
-  createNamespace ${namespace}
-  publishExtension ${fileName}
+  if [[ -n "${CACHE_DIR}" ]]
+  then
+    mv ${WORK_DIR}/${fileName} ${CACHE_DIR}
+  else
+    createNamespace ${namespace}
+    publishExtension ${fileName}
+  fi
 }
 
 function checkVersionCompatibility() {

@@ -1,0 +1,94 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: extension-cache
+  namespace: openshift-devspaces
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-extension-cache
+  namespace: openshift-devspaces
+spec:
+  strategy:
+    type: Recreate
+  replicas: 1
+  selector:
+    matchLabels:
+      name: nginx-extension-cache
+  template:
+    metadata:
+      labels:
+        name: nginx-extension-cache
+    spec:
+      initContainers:
+        - name: cache-extensions
+          image: image-registry.openshift-image-registry.svc:5000/openshift-devspaces/openvsx-extension-uploader:latest
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -euo pipefail
+              /importvsx.sh
+          env:
+            - name: CACHE_DIR
+              value: /opt/app-root/src
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 1024Mi
+          volumeMounts:
+            - name: nginx-extension-cache-data
+              mountPath: /opt/app-root/src
+          capabilities: {}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            runAsNonRoot: true
+            privileged: false
+      containers:
+        - name: nginx-extension-cache
+          image: image-registry.openshift-image-registry.svc:5000/openshift/nginx:1.26-ubi10
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 1024Mi
+          volumeMounts:
+            - name: nginx-extension-cache-data
+              mountPath: /opt/app-root/src
+          terminationMessagePath: /dev/termination-log
+          capabilities: {}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            runAsNonRoot: true
+            privileged: false
+      volumes:
+        - name: extension-cache
+          persistentVolumeClaim:
+            claimName: extension-cache
+      restartPolicy: Always
+      dnsPolicy: ClusterFirst
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
