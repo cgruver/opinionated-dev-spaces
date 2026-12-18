@@ -4,5 +4,7 @@ kind: Kustomization
 resources:
   - ovsx-image/openvsx-config.yaml
   - ovsx-image/job-build-ovsx.yaml
-  - extension-synch/approved-extensions-cm.yaml
+  - extension-synch/synched-extensions-cm.yaml
   - extension-synch/job-synch-extensions.yaml
+  - nginx-extension-cache/approved-extensions-cm.yaml
+  - nginx-extension-cache/nginx-extension-cache.yaml

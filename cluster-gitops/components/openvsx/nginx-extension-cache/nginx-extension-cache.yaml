@@ -17,6 +17,8 @@ kind: Service
 metadata:
   name: nginx-extension-cache
   namespace: openshift-devspaces
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
 spec:
   ports:
     - name: postgresql
@@ -25,7 +27,7 @@ spec:
       targetPort: 8080
       nodePort: 0
   selector:
-    name: open-vsx-pg
+    name: nginx-extension-cache
   type: ClusterIP
   sessionAffinity: None
 status:
@@ -36,6 +38,8 @@ kind: Deployment
 metadata:
   name: nginx-extension-cache
   namespace: openshift-devspaces
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
 spec:
   strategy:
     type: Recreate
@@ -48,43 +52,28 @@ spec:
       labels:
         name: nginx-extension-cache
     spec:
-      initContainers:
-        - name: cache-extensions
-          image: image-registry.openshift-image-registry.svc:5000/openshift-devspaces/openvsx-extension-uploader:latest
-          command:
-            - /bin/bash
-            - -c
-            - |
-              set -euo pipefail
-              if [[ ! -f /opt/app-root/src/synch ]]
-              then
-                /importvsx.sh
-                touch /opt/app-root/src/synch
-              fi
-          env:
-            - name: CACHE_DIR
-              value: /opt/app-root/src
-          resources:
-            requests:
-              cpu: 100m
-              memory: 128Mi
-            limits:
-              cpu: 500m
-              memory: 1024Mi
-          volumeMounts:
-            - name: nginx-extension-cache-data
-              mountPath: /opt/app-root/src
-          capabilities: {}
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop: ["ALL"]
-            runAsNonRoot: true
-            privileged: false
       containers:
         - name: nginx-extension-cache
           image: image-registry.openshift-image-registry.svc:5000/openshift/nginx:1.26-ubi10
           imagePullPolicy: Always
+          cmd:
+            - /bin/bash
+            - -c
+            - |
+              cat << EOF > /opt/app-root/src/index.html
+              <!DOCTYPE html>
+              <html lang="en">
+              <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Hello World</title>
+              </head>
+              <body>
+                <h1>Hello, World!</h1>
+              </body>
+              </html>
+              EOF
+              nginx -g "daemon off;"
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -106,10 +95,29 @@ spec:
               drop: ["ALL"]
             runAsNonRoot: true
             privileged: false
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 10
       volumes:
         - name: extension-cache
           persistentVolumeClaim:
             claimName: extension-cache
+        - name: approved-extensions
+          configMap:
+            name: approved-extensions
       restartPolicy: Always
       dnsPolicy: ClusterFirst
       securityContext:

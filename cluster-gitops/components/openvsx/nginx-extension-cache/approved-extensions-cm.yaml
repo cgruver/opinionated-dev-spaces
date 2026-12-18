@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: cached-extensions
+  name: approved-extensions
   namespace: openshift-devspaces
   annotations:
     argocd.argoproj.io/sync-wave: "1"

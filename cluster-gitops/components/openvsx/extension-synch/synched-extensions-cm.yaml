@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: approved-extensions
+  name: synched-extensions
   namespace: openshift-devspaces
   annotations:
-    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-wave: "2"
 data:
-  approved-extensions.json: |
+  synched-extensions.json: |
     {
       "vscode": "1.128.1",
       "architecture": "linux-x64",

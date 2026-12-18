@@ -1,0 +1,80 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cache-extensions
+  namespace: openshift-devspaces
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: openvsx-extension-cache
+  namespace: openshift-devspaces
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  ttlSecondsAfterFinished: 600
+  backoffLimit: 10
+  template:
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: cache-extensions
+      containers:
+        - name: cache-extensions
+          image: image-registry.openshift-image-registry.svc:5000/openshift-devspaces/openvsx-extension-uploader:latest
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -euo pipefail
+              /importvsx.sh
+          env:
+            - name: CACHE_DIR
+              value: /opt/app-root/src
+            - name: EXTENSION_FILE
+              value: /config/approved-extensions.json
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 1024Mi
+          volumeMounts:
+            - name: nginx-extension-cache-data
+              mountPath: /opt/app-root/src
+            - name: approved-extensions
+              mountPath: /config
+          capabilities: {}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            runAsNonRoot: true
+            privileged: false
+      volumes:
+        - name: extension-cache
+          persistentVolumeClaim:
+            claimName: extension-cache
+        - name: approved-extensions
+          configMap:
+            name: approved-extensions
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: name
+                operator: In
+                values:
+                - nginx-extension-cache
+            topologyKey: kubernetes.io/hostname

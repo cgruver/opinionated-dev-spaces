@@ -187,7 +187,10 @@ function fetchDependencies() {
   done
 }
 
-checkLocalVSX
+if [[ ! -n "${CACHE_DIR}" ]]
+then
+  checkLocalVSX
+fi
 WORK_DIR=$(mktemp -d)
 VSCODE_VERSION=$(jq -r ".vscode" ${EXTENSION_FILE})
 ARCH=$(jq -r '.architecture' ${EXTENSION_FILE})

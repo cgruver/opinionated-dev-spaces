@@ -5,7 +5,7 @@ metadata:
   name: synch-extensions
   namespace: openshift-devspaces
   annotations:
-    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-wave: "2"
     argocd.argoproj.io/hook: Sync
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
 ---
@@ -15,7 +15,7 @@ metadata:
   name: synch-extensions
   namespace: openshift-devspaces
   annotations:
-    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-wave: "2"
     argocd.argoproj.io/hook: Sync
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
 rules:
@@ -33,7 +33,7 @@ metadata:
   name: synch-extensions
   namespace: openshift-devspaces
   annotations:
-    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-wave: "2"
     argocd.argoproj.io/hook: Sync
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
 roleRef:
@@ -51,7 +51,7 @@ metadata:
   name: openvsx-extension-upload
   namespace: openshift-devspaces
   annotations:
-    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-wave: "2"
     argocd.argoproj.io/hook: Sync
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
 spec:
@@ -72,7 +72,7 @@ spec:
               /importvsx.sh
           env:
             - name: EXTENSION_FILE
-              value: /config/approved-extensions.json
+              value: /config/synched-extensions.json
             - name: OVSX_REGISTRY_URL
               value: "http://openvsx-server.openshift-devspaces.svc:8080/openvsx"
             - name: PG_HOST
@@ -100,7 +100,7 @@ spec:
                   name: openvsx-credentials
                   key: database-name
           volumeMounts:
-            - name: approved-extensions
+            - name: synched-extensions
               mountPath: /config
           resources:
             requests:
@@ -114,9 +114,9 @@ spec:
             capabilities:
               drop: ["ALL"]
       volumes:
-        - name: approved-extensions
+        - name: synched-extensions
           configMap:
-            name: approved-extensions
+            name: synched-extensions
       securityContext:
         seccompProfile:
           type: RuntimeDefault
